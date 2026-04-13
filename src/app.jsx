@@ -2,6 +2,7 @@
 //  Reflex Blitz v2 — App.jsx
 //  Stack: React 18 + Vite + Tailwind + Firebase + Web Audio API
 // ============================================================
+import logoUrl from './assets/logo.svg'
 import { useState, useEffect, useRef, useCallback } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { initializeApp } from "firebase/app";
@@ -543,12 +544,43 @@ export default function App() {
     <div className="fixed inset-0 flex flex-col items-center justify-center p-5 overflow-auto" style={{background:T.bg}}>
       <div style={{maxWidth:"520px", width:"100%"}}>
         <div className="text-center mb-5">
-          <div style={{fontSize:"3rem"}}>{results.acc>=90?"🏆":results.acc>=70?"🎯":"💀"}</div>
-          <h2 style={{color:T.accent, fontSize:"2rem", fontWeight:900, textShadow:`0 0 20px ${T.accent}`, letterSpacing:"2px"}}>
-            {results.acc>=90?"EXCELLENT!":results.acc>=70?"GOOD GAME":"GAME OVER"}
-          </h2>
-          <div style={{color:"#555", fontSize:"0.8rem", letterSpacing:"2px"}}>{MODES.find(m=>m.id===results.mode)?.label.toUpperCase()} MODE</div>
-        </div>
+  <div style={{ fontSize: "3rem" }}>
+    {results.acc >= 90 ? "🏆" : results.acc >= 70 ? "🎯" : "💀"}
+  </div>
+  <img
+  src={logoUrl}
+  alt="Zappit"
+  style={{
+    height: "100px",
+    margin: "8px auto 6px",
+    display: "block",
+    filter: "drop-shadow(0 0 14px #00f7ff66)",
+  }}
+
+  />
+  <h2
+    style={{
+      color: T.accent,
+      fontSize: "1.6rem",
+      fontWeight: 900,
+      textShadow: `0 0 20px ${T.accent}`,
+      letterSpacing: "2px",
+      marginTop: "6px",
+    }}
+  >
+    {results.acc >= 90 ? "EXCELLENT!" : results.acc >= 70 ? "GOOD GAME" : "GAME OVER"}
+  </h2>
+  <div
+    style={{
+      color: "#555",
+      fontSize: "0.8rem",
+      letterSpacing: "2px",
+      textTransform: "uppercase",
+    }}
+  >
+    {MODES.find((m) => m.id === results.mode)?.label} Mode
+  </div>
+</div>
 
         <div className="text-center p-5 mb-4 rounded-2xl" style={{background:`rgba(${hexToRgb(T.accent)},0.05)`, border:`1px solid rgba(${hexToRgb(T.accent)},0.2)`}}>
           <div style={{color:"#777", fontSize:"0.75rem", letterSpacing:"2px"}}>FINAL SCORE</div>
@@ -590,11 +622,24 @@ export default function App() {
       <div style={{maxWidth:"780px", margin:"0 auto", padding:"20px 14px"}}>
 
         {/* Header */}
-        <div className="text-center mb-5">
-          <h1 style={{fontSize:"2.5rem", fontWeight:900, color:T.accent, textShadow:`0 0 30px ${T.accent}`, letterSpacing:"4px"}}>⚡ REFLEX BLITZ</h1>
-          <p style={{color:"#444", fontSize:"0.8rem", letterSpacing:"3px"}}>AIM TRAINER</p>
-          {playerName && <div style={{color:"#666", fontSize:"0.85rem", marginTop:"4px"}}>Welcome, <span style={{color:T.accent}}>{playerName}</span></div>}
-        </div>
+       <div className="text-center mb-5">
+  <img
+  src={logoUrl}
+  alt="Zappit"
+  style={{
+    height: "140px",
+    margin: "0 auto 6px",
+    display: "block",
+    filter: "drop-shadow(0 0 18px #00f7ff88)",
+  }}
+
+  />
+  {playerName && (
+    <div style={{ color: "#666", fontSize: "0.85rem", marginTop: "4px" }}>
+      Welcome, <span style={{ color: T.accent }}>{playerName}</span>
+    </div>
+  )}
+</div>
 
         {/* Tabs */}
         <div className="flex gap-1 mb-4 p-1 rounded-xl overflow-x-auto" style={{background:"rgba(255,255,255,0.03)", border:"1px solid rgba(255,255,255,0.06)"}}>
